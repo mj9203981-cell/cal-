@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories Lightbox Viewer — Calc+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F472B6',
+        'on-primary': '#3D0026',
+        'primary-container': '#4F2039',
+        'on-primary-container': '#FFECF2',
+        'secondary': '#F7B3D1',
+        'on-secondary': '#350B23',
+        'surface': '#141118',
+        'on-surface': '#FFF1F2',
+        'surface-container': '#1E1926',
+        'on-surface-container': '#FFF1F2',
+        'surface-container-high': '#282133',
+        'on-surface-container-high': '#FFF1F2',
+        'surface-note': '#2B2133',
+        'on-surface-note': '#FFF1F2',
+        'on-surface-variant': '#D8C7D1',
+        'outline': '#544249',
+        'outline-variant': '#3D2C33',
+        'warm-cream': '#FFF1F2',
+        'on-warm-cream': '#1D1A21',
+        'calc-bg': '#0D0D0F',
+        'on-calc-bg': '#FFFFFF',
+        'calc-button': '#1C1C1E',
+        'on-calc-button': '#FFFFFF',
+        'calc-button-util': '#2C2C2E',
+        'on-calc-button-util': '#FFFFFF',
+        'calc-operator': '#FF9F0A',
+        'on-calc-operator': '#0D0D0F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'calc-display': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'calc-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-code': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface/95 backdrop-blur-xl flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-xl gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Overlay Controls -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../memories-vault/MemoriesVault.html" aria-label="Close lightbox and return to Memories" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline transition-colors duration-state-change hover:bg-primary-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm rounded-full bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs">
+        <img src="images/image_1.png" alt="Maya" class="w-6 h-6 rounded-full object-cover">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Maya • Trips</span>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <a href="../stealth-calculator/StealthCalculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Lock vault and return to calculator" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md">calculate</span>
+      </a>
+    </header>
+
+    <!-- Full-Screen Memory Preview -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-lg">
+      <figure class="rounded-xl overflow-hidden bg-surface-container border border-outline-variant shadow-2xl">
+        <img src="images/image_2.png" alt="Walking under warm Kyoto lanterns" class="w-full h-[460px] object-cover">
+        <figcaption class="p-gutter-lg flex flex-col gap-gutter-xs bg-surface-container">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kyoto Lantern Walk</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Oct 28, 2026</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            &#34;Still my favorite night with you — warm lanterns, quiet streets, and zero rush.&#34;
+          </p>
+        </figcaption>
+      </figure>
+    </main>
+
+    <!-- Bottom Action Bar: Download & Delete -->
+    <footer class="grid grid-cols-2 gap-gutter-md">
+      <button type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary py-gutter-md px-gutter-lg font-label text-label-lg transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+        <span data-design-text-token="label-lg">Download</span>
+      </button>
+
+      <button type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container-high border border-outline text-error py-gutter-md px-gutter-lg font-label text-label-lg transition-colors duration-state-change hover:bg-error/15 active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+        <span data-design-text-token="label-lg">Delete</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

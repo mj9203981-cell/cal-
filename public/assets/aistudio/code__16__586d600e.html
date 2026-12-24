@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault Settings &amp; Backup — Calc+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F472B6',
+        'on-primary': '#3D0026',
+        'primary-container': '#4F2039',
+        'on-primary-container': '#FFECF2',
+        'secondary': '#F7B3D1',
+        'on-secondary': '#350B23',
+        'surface': '#141118',
+        'on-surface': '#FFF1F2',
+        'surface-container': '#1E1926',
+        'on-surface-container': '#FFF1F2',
+        'surface-container-high': '#282133',
+        'on-surface-container-high': '#FFF1F2',
+        'surface-note': '#2B2133',
+        'on-surface-note': '#FFF1F2',
+        'on-surface-variant': '#D8C7D1',
+        'outline': '#544249',
+        'outline-variant': '#3D2C33',
+        'warm-cream': '#FFF1F2',
+        'on-warm-cream': '#1D1A21',
+        'calc-bg': '#0D0D0F',
+        'on-calc-bg': '#FFFFFF',
+        'calc-button': '#1C1C1E',
+        'on-calc-button': '#FFFFFF',
+        'calc-button-util': '#2C2C2E',
+        'on-calc-button-util': '#FFFFFF',
+        'calc-operator': '#FF9F0A',
+        'on-calc-operator': '#0D0D0F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'calc-display': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'calc-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-code': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface/95 flex flex-col justify-end pt-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Backdrop Handle -->
+    <div class="px-page-margin pb-gutter-md flex items-center justify-between">
+      <a href="../home-dashboard/HomeDashboard.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-high border border-outline px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface hover:bg-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm">Back to Home</span>
+      </a>
+
+      <!-- COMPONENT: button-icon -->
+      <a href="../stealth-calculator/StealthCalculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Lock vault and return to calculator" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md">calculate</span>
+      </a>
+    </div>
+
+    <!-- Bottom Sheet Modal -->
+    <section aria-label="Vault Settings and Backup" class="rounded-t-xl bg-surface-container border-t border-outline-variant px-page-margin pt-gutter-md pb-section flex flex-col gap-gutter-lg shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-outline mx-auto"></div>
+
+      <header class="flex items-center justify-between">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Vault Settings</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Encrypted cloud sync &amp; stealth lock controls</p>
+        </div>
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Close settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </a>
+      </header>
+
+      <!-- Partner Link Status Card -->
+      <article class="rounded-xl bg-surface-container-high border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative flex items-center">
+            <img src="images/image_1.png" alt="Maya" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container-high">
+            <img src="images/image_2.png" alt="Liam" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container-high -ml-3">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maya &amp; Liam</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cloud vault permanently linked</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container border border-primary/40 px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary-container">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span data-design-text-token="label-sm">Synced</span>
+        </span>
+      </article>
+
+      <!-- Current Room Code -->
+      <div class="rounded-xl bg-surface-container-high border border-primary/40 p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Current Room Code</span>
+          <span class="font-mono text-mono-code text-on-surface tracking-widest" data-design-text-token="mono-code">LUV492</span>
+        </div>
+        <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-sm">Copy</span>
+        </button>
+      </div>
+
+      <!-- Change 4-Digit PIN -->
+      <div class="rounded-xl bg-surface-container-high border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Secret Calculator PIN</span>
+          <span class="font-mono text-body-md text-primary tabular-nums tracking-widest" data-design-text-token="body-md">1 4 0 2</span>
+        </div>
+        <button type="button" class="rounded-full bg-surface-container border border-outline text-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Change PIN</span>
+        </button>
+      </div>
+
+      <!-- Cloud Backup Status -->
+      <div class="rounded-xl bg-surface-container-high border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-primary text-headline-md">cloud_done</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cloud Backup</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">184 memories &amp; 42 moments saved</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2:17 PM</span>
+      </div>
+
+      <!-- Sign Out -->
+      <a href="../couple-onboarding/CoupleAccountSetup.html" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container-high border border-outline text-error py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:bg-error/15">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Sign Out</span>
+      </a>
+    </section>
+
+  </div>
+
+
+</body></html>

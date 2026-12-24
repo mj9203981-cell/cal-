@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  /* Calc+ Dual-Layer Design System Tokens */
+  --color-calc-bg: #0D0D0F;
+  --color-calc-button: #1C1C1E;
+  --color-calc-button-util: #2C2C2E;
+  --color-calc-operator: #FF9F0A;
+
+  --color-vault-primary: #F472B6;
+  --color-vault-primary-container: #4F2039;
+  --color-vault-secondary: #F7B3D1;
+  --color-vault-surface: #141118;
+  --color-vault-container: #1E1926;
+  --color-vault-container-high: #282133;
+  --color-vault-outline: #544249;
+  --color-vault-outline-variant: #3D2C33;
+  --color-vault-success: #4ADE80;
+  --color-vault-warning: #FBBF24;
+  --color-vault-error: #F87171;
+
+  --font-display: "Afacad Flux", "Instrument Sans", sans-serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0D0D0F;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle custom scrollbar for unlocked vault chat area */
+.vault-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.vault-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vault-scroll::-webkit-scrollbar-thumb {
+  background: rgba(84, 66, 73, 0.55);
+  border-radius: 9999px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Couple Account &amp; Room Linking — Calc+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F472B6',
+        'on-primary': '#3D0026',
+        'primary-container': '#4F2039',
+        'on-primary-container': '#FFECF2',
+        'secondary': '#F7B3D1',
+        'on-secondary': '#350B23',
+        'surface': '#141118',
+        'on-surface': '#FFF1F2',
+        'surface-container': '#1E1926',
+        'on-surface-container': '#FFF1F2',
+        'surface-container-high': '#282133',
+        'on-surface-container-high': '#FFF1F2',
+        'surface-note': '#2B2133',
+        'on-surface-note': '#FFF1F2',
+        'on-surface-variant': '#D8C7D1',
+        'outline': '#544249',
+        'outline-variant': '#3D2C33',
+        'warm-cream': '#FFF1F2',
+        'on-warm-cream': '#1D1A21',
+        'calc-bg': '#0D0D0F',
+        'on-calc-bg': '#FFFFFF',
+        'calc-button': '#1C1C1E',
+        'on-calc-button': '#FFFFFF',
+        'calc-button-util': '#2C2C2E',
+        'on-calc-button-util': '#FFFFFF',
+        'calc-operator': '#FF9F0A',
+        'on-calc-operator': '#0D0D0F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'calc-display': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'calc-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-code': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-page-margin pt-gutter-xl pb-section gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="inline-flex items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Calc+ Private Vault</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Set Up Your Space</h1>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Sign in and link with your partner so every memory stays backed up in your shared cloud.</p>
+      </div>
+      <!-- COMPONENT: button-icon -->
+      <a href="../stealth-calculator/StealthCalculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Lock vault and return to calculator" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md">calculate</span>
+      </a>
+    </header>
+
+    <!-- Account Sign-Up / Sign-In Card -->
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container-high">
+        <button type="button" id="tab-signup" class="rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Create Account</span>
+        </button>
+        <button type="button" id="tab-signin" class="rounded-full text-on-surface-variant py-gutter-sm font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
+          <span data-design-text-token="label-sm">Sign In</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-gutter-md pointer-events-none">mail</span>
+            <input type="email" value="maya.lin@example.com" placeholder="you@example.com" inputmode="email" class="w-full rounded DEFAULT bg-surface-container-high border border-outline text-on-surface placeholder:text-on-surface-variant pl-10 pr-gutter-lg py-gutter-md font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </label>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Password</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-gutter-md pointer-events-none">lock</span>
+            <input type="password" value="••••••••••••" placeholder="Create a strong password" class="w-full rounded DEFAULT bg-surface-container-high border border-outline text-on-surface placeholder:text-on-surface-variant pl-10 pr-gutter-lg py-gutter-md font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Set Secret Calculator PIN -->
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Set Your Secret Calculator PIN</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Type these 4 digits + <span class="font-mono text-primary">=</span> on the calculator to unlock.</p>
+        </div>
+        <span class="material-symbols-outlined text-primary text-headline-md">dialpad</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-gutter-md">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="PIN digit 1" value="1" class="h-14 text-center rounded-md bg-surface-container-high border border-primary text-on-surface font-mono text-mono-code tabular-nums focus:ring-1 focus:ring-primary focus:outline-none">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="PIN digit 2" value="4" class="h-14 text-center rounded-md bg-surface-container-high border border-primary text-on-surface font-mono text-mono-code tabular-nums focus:ring-1 focus:ring-primary focus:outline-none">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="PIN digit 3" value="0" class="h-14 text-center rounded-md bg-surface-container-high border border-primary text-on-surface font-mono text-mono-code tabular-nums focus:ring-1 focus:ring-primary focus:outline-none">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="PIN digit 4" value="2" class="h-14 text-center rounded-md bg-surface-container-high border border-primary text-on-surface font-mono text-mono-code tabular-nums focus:ring-1 focus:ring-primary focus:outline-none">
+      </div>
+    </section>
+
+    <!-- Link With Your Partner Card -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex flex-col gap-gutter-xs">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Link With Your Partner</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sync both devices permanently to the exact same encrypted cloud vault.</p>
+      </header>
+
+      <!-- Option 1: Create Private Space -->
+      <div class="rounded-md bg-gradient-to-br from-primary-container/50 to-surface-container-high border border-primary/40 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Your Couple Invite Code</span>
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Just for two</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="room-code" class="font-mono text-mono-code text-on-surface tracking-widest" data-design-text-token="mono-code">LUV492</span>
+          <button type="button" id="copy-code-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm">Copy</span>
+          </button>
+        </div>
+        <a href="../home-dashboard/HomeDashboard.html" class="w-full inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-container py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">Create Private Space</span>
+        </a>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-outline-variant"></div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">or</span>
+        <div class="h-px flex-1 bg-outline-variant"></div>
+      </div>
+
+      <!-- Option 2: Join Partner's Space -->
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm" for="partner-code-input">Join Partner&#39;s Space</label>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="partner-code-input" type="text" maxlength="6" placeholder="Enter 6-char code" class="flex-1 rounded DEFAULT bg-surface-container-high border border-outline text-on-surface placeholder:text-on-surface-variant px-gutter-lg py-gutter-md font-mono text-body-md uppercase tracking-widest focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <a href="../home-dashboard/HomeDashboard.html" class="shrink-0 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline text-on-surface px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container">
+            <span data-design-text-token="label-lg">Join</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+
+</body></html>

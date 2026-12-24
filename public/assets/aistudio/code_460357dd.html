@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Calc+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F472B6',
+        'on-primary': '#3D0026',
+        'primary-container': '#4F2039',
+        'on-primary-container': '#FFECF2',
+        'secondary': '#F7B3D1',
+        'on-secondary': '#350B23',
+        'surface': '#141118',
+        'on-surface': '#FFF1F2',
+        'surface-container': '#1E1926',
+        'on-surface-container': '#FFF1F2',
+        'surface-container-high': '#282133',
+        'on-surface-container-high': '#FFF1F2',
+        'surface-note': '#2B2133',
+        'on-surface-note': '#FFF1F2',
+        'on-surface-variant': '#D8C7D1',
+        'outline': '#544249',
+        'outline-variant': '#3D2C33',
+        'warm-cream': '#FFF1F2',
+        'on-warm-cream': '#1D1A21',
+        'calc-bg': '#0D0D0F',
+        'on-calc-bg': '#FFFFFF',
+        'calc-button': '#1C1C1E',
+        'on-calc-button': '#FFFFFF',
+        'calc-button-util': '#2C2C2E',
+        'on-calc-button-util': '#FFFFFF',
+        'calc-operator': '#FF9F0A',
+        'on-calc-operator': '#0D0D0F',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'calc-display': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'calc-display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-code': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-lg relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="../vault-settings/VaultSettings.html" class="flex items-center gap-gutter-md group">
+        <div class="relative flex items-center">
+          <img src="images/image_1.png" alt="Maya" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface">
+          <img src="images/image_2.png" alt="Liam" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface -ml-3">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Partner online" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-surface"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">Maya &amp; Liam</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Room LUV492 • Synced</span>
+        </div>
+      </a>
+
+      <!-- Discreet Calculator/Lock Panic Icon -->
+      <!-- COMPONENT: button-icon -->
+      <a href="../stealth-calculator/StealthCalculator.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Lock vault and return to calculator" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md">calculate</span>
+      </a>
+    </header>
+
+    <!-- Hero Card: Together for 428 Days -->
+    <section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-container via-surface-container-high to-surface-container border border-primary/30 p-gutter-xl flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface/85 border border-primary/40 backdrop-blur-md px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface">
+          <span class="material-symbols-outlined text-primary text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          <span data-design-text-token="label-sm">Our Space</span>
+        </span>
+        <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container border border-outline px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit</span>
+          <span data-design-text-token="label-sm">Since Oct 21, 2025</span>
+        </button>
+      </div>
+
+      <div class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Together for</p>
+          <h1 class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">428 Days</h1>
+          <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">1 year, 2 months &amp; 2 days of us</p>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anniversaries & Special Days Tracker -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Special Days</h2>
+        <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container border border-primary/40 px-gutter-md py-gutter-xs font-label text-label-sm text-on-primary-container hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">Add</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- Countdown Card 1 -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">First Met</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oct 21, 2025</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">428 days ago</span>
+        </article>
+
+        <!-- Countdown Card 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-surface-container-high text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">flight_takeoff</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Next Trip</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Big Sur Weekend</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-warm-cream tabular-nums" data-design-text-token="mono-sm">In 12 days</span>
+        </article>
+
+        <!-- Countdown Card 3 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-surface-container-high text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">celebration</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Anniversary</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oct 21, 2027</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">In 302 days</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pinned Love Note Card -->
+    <section class="flex flex-col gap-gutter-sm">
+      <article class="rounded-xl bg-surface-note border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-md">
+        <header class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="images/image_2.png" alt="Liam" class="w-6 h-6 rounded-full object-cover">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Pinned Note from Liam</span>
+          </div>
+          <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">push_pin</span>
+        </header>
+        <p class="font-body text-body-md text-on-surface-note text-pretty" data-design-text-token="body-md">
+          &#34;Saved you the last almond croissant on the counter. Can&#39;t wait to cook dinner together tonight.&#34;
+        </p>
+        <footer class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Today, 8:15 AM</span>
+          <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Fixed Translucent Bottom Navigation Bar -->
+    <nav aria-label="Vault navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-surface-container/85 backdrop-blur-xl border-t border-outline-variant px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../memories-vault/MemoriesVault.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">photo_library</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Memories</span>
+          </a>
+        </li>
+        <li>
+          <a href="../moments-feed/MomentsFeed.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">motion_photos_on</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Moments</span>
+          </a>
+        </li>
+        <li>
+          <a href="../private-chat/PrivateChat.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">chat_bubble</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>
