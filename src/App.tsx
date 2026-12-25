@@ -13,6 +13,7 @@ import {
   deleteRoomMedia,
   deleteRoomMessage,
   deleteRoomMoment,
+  markMessagesSeen,
   removeSpecialDay,
   sendRoomMessage,
   signOutAccount,
@@ -72,6 +73,12 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [roomMembers, setRoomMembers] = useState<MemberPresence[]>([]);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const suspendAutoLockUntilRef = useRef<number>(0);
+
+  // Temporarily pauses auto-lock while native mobile file picker or camera prompt is active
+  const suspendAutoLock = useCallback(() => {
+    suspendAutoLockUntilRef.current = Date.now() + 45_000;
+  }, []);
 
   const reportError = useCallback((err: unknown, fallback: string) => {
     const msg = err instanceof Error && err.message ? err.message : fallback;
@@ -250,14 +257,20 @@ export default function App() {
             typing: false,
           });
         }
-        if (autoLockEnabled && isUnlocked) {
+        if (autoLockEnabled && isUnlocked && Date.now() > suspendAutoLockUntilRef.current) {
           lockVault();
         }
-      } else if (isUnlocked && effectiveUser && room && effectiveUser.partnerUid) {
-        void updateMemberPresence(effectiveUser, room.roomId, {
-          online: true,
-          typing: false,
-        });
+      } else {
+        // Clear any pending file-picker grace period shortly after returning
+        if (suspendAutoLockUntilRef.current > Date.now()) {
+          suspendAutoLockUntilRef.current = Date.now() + 1500;
+        }
+        if (isUnlocked && effectiveUser && room && effectiveUser.partnerUid) {
+          void updateMemberPresence(effectiveUser, room.roomId, {
+            online: true,
+            typing: false,
+          });
+        }
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -350,14 +363,17 @@ export default function App() {
   }, [effectiveUser, room, reportError]);
 
   const handleChangePin = useCallback(
-    async (newPin: string) => {
-      if (!effectiveUser) return;
+    async (newPin: string): Promise<void> => {
+      if (!effectiveUser) {
+        throw new Error('Sign in before changing your calculator PIN.');
+      }
       try {
         await updateUserPin(effectiveUser, newPin);
         setSecretPin(newPin);
         setUser((prev) => (prev ? { ...prev, calculatorPin: newPin } : null));
       } catch (err) {
         reportError(err, 'Could not update calculator PIN.');
+        throw err;
       }
     },
     [effectiveUser, reportError]
@@ -445,6 +461,14 @@ export default function App() {
       }
     },
     [room, reportError]
+  );
+
+  const handleMarkSeen = useCallback(
+    (messageIds: string[]) => {
+      if (!room || messageIds.length === 0) return;
+      void markMessagesSeen(room.roomId, messageIds);
+    },
+    [room]
   );
 
   const handleTypingChange = useCallback(
@@ -594,6 +618,8 @@ export default function App() {
                 onDismissError={() => setErrorBanner(null)}
                 onSendMessage={handleSendMessage}
                 onDeleteMessage={handleDeleteMessage}
+                onMarkSeen={handleMarkSeen}
+                onSuspendAutoLock={suspendAutoLock}
                 onTypingChange={handleTypingChange}
                 onClearNotes={handleClearNotes}
                 onUpdateAnniversary={handleUpdateAnniversary}
@@ -605,7 +631,7 @@ export default function App() {
                 onAddMoment={handleAddMoment}
                 onToggleMomentLike={handleToggleMomentLike}
                 onDeleteMoment={handleDeleteMoment}
-                onChangePin={(pin) => void handleChangePin(pin)}
+                onChangePin={handleChangePin}
                 onToggleAutoLock={handleToggleAutoLock}
                 onSignOut={() => void handleSignOut()}
                 onLock={lockVault}

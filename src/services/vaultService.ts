@@ -1028,6 +1028,26 @@ export async function clearRoomMessages(
   }
 }
 
+export async function markMessagesSeen(
+  roomId: string,
+  messageIds: readonly string[]
+): Promise<void> {
+  if (!db || messageIds.length === 0) return;
+  const firestore = db;
+  try {
+    await Promise.all(
+      messageIds.map((id) =>
+        updateDoc(doc(firestore, 'rooms', roomId, 'messages', id), {
+          seen: true,
+        })
+      )
+    );
+  } catch (err) {
+    // Non-blocking best-effort read receipt update
+    console.warn('Could not mark messages as seen:', err);
+  }
+}
+
 export function subscribeRoomMembers(
   roomId: string,
   onMembers: (members: MemberPresence[]) => void,

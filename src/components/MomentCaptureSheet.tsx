@@ -29,6 +29,7 @@ interface MomentCaptureSheetProps {
   user: UserProfile;
   initialMode: MomentCaptureMode;
   onAddMoment: (item: Omit<MomentCheckIn, 'id'>) => Promise<MomentCheckIn>;
+  onSuspendAutoLock?: () => void;
   onClose: () => void;
 }
 
@@ -43,6 +44,7 @@ export function MomentCaptureSheet({
   user,
   initialMode,
   onAddMoment,
+  onSuspendAutoLock,
   onClose,
 }: MomentCaptureSheetProps) {
   const [mode, setMode] = useState<MomentCaptureMode>(initialMode);
@@ -122,6 +124,7 @@ export function MomentCaptureSheet({
 
       let stream: MediaStream | null = null;
       try {
+        onSuspendAutoLock?.();
         if (targetMode === 'video') {
           try {
             stream = await navigator.mediaDevices.getUserMedia({
@@ -157,7 +160,7 @@ export function MomentCaptureSheet({
         setCameraReady(true);
       }
     },
-    [stopStream]
+    [stopStream, onSuspendAutoLock]
   );
 
   // Start / restart camera when viewing live viewfinder
@@ -534,7 +537,10 @@ export function MomentCaptureSheet({
                 <div className="mt-5 flex flex-col gap-2.5 w-full max-w-[220px]">
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => {
+                      onSuspendAutoLock?.();
+                      fileInputRef.current?.click();
+                    }}
                     className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F472B6] px-4 text-xs font-semibold text-[#3D0026]"
                   >
                     <FolderOpen className="h-4 w-4" />
@@ -606,7 +612,10 @@ export function MomentCaptureSheet({
             <button
               type="button"
               disabled={isRecording || isCapturingGif}
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                onSuspendAutoLock?.();
+                fileInputRef.current?.click();
+              }}
               className="flex min-h-[44px] w-[108px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border border-[#3D2C33] bg-[#1E1926] px-2 text-[11px] font-medium text-[#D8C7D1] hover:bg-[#282133] hover:text-[#FFF1F2] disabled:opacity-40"
             >
               <FolderOpen className="h-4 w-4 text-[#F472B6]" />

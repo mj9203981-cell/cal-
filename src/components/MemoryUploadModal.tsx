@@ -35,6 +35,7 @@ interface MemoryUploadModalProps {
   user: UserProfile;
   initialCategory?: UploadableCategory;
   onAddMedia: (item: Omit<MediaItem, 'id'>) => Promise<MediaItem>;
+  onSuspendAutoLock?: () => void;
   onClose: () => void;
 }
 
@@ -42,6 +43,7 @@ export function MemoryUploadModal({
   user,
   initialCategory = 'Trips',
   onAddMedia,
+  onSuspendAutoLock,
   onClose,
 }: MemoryUploadModalProps) {
   const [mode, setMode] = useState<'media' | 'note'>(initialCategory === 'Notes' ? 'note' : 'media');
@@ -319,7 +321,10 @@ export function MemoryUploadModal({
               <button
                 type="button"
                 disabled={isSubmitting}
-                onClick={() => fileInputRef.current?.click()}
+                onClick={() => {
+                  onSuspendAutoLock?.();
+                  fileInputRef.current?.click();
+                }}
                 className={`flex w-full cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#544249] bg-[#141118]/70 px-4 text-center transition-colors hover:border-[#F472B6] hover:bg-[#282133]/60 disabled:opacity-60 ${
                   queuedFiles.length > 0 ? 'gap-1 py-3.5' : 'gap-1.5 py-6'
                 }`}

@@ -32,6 +32,8 @@ interface ChatTabProps {
     payload: Omit<ChatMessage, 'id' | 'senderUid' | 'senderName' | 'createdAt'>
   ) => Promise<void>;
   onDeleteMessage: (id: string) => Promise<void>;
+  onMarkSeen?: (messageIds: string[]) => void;
+  onSuspendAutoLock?: () => void;
   onTypingChange: (typing: boolean) => void;
   showStickers: boolean;
   onToggleStickers: (open: boolean) => void;
@@ -51,6 +53,8 @@ export function ChatTab({
   partnerTyping,
   onSendMessage,
   onDeleteMessage,
+  onMarkSeen,
+  onSuspendAutoLock,
   onTypingChange,
   showStickers,
   onToggleStickers,
@@ -70,6 +74,9 @@ export function ChatTab({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
   const isTypingRef = useRef(false);
+  const onTypingChangeRef = useRef(onTypingChange);
+  onTypingChangeRef.current = onTypingChange;
+  const markedSeenIdsRef = useRef<Set<string>>(new Set());
 
   // Merge live Firestore messages with local optimistic messages (zero duplicates, zero jumps)
   const displayMessages = useMemo(
@@ -102,17 +109,53 @@ export function ChatTab({
     listEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [displayMessages.length, partnerTyping]);
 
-  // Clear typing status on unmount
+  // Mark partner messages as seen when chat thread is open and visible
+  useEffect(() => {
+    if (!onMarkSeen) return;
+    const markVisible = () => {
+      if (document.hidden) return;
+      const unseenIds = messages
+        .filter(
+          (m) =>
+            m.senderUid !== user.uid &&
+            !m.seen &&
+            m.deliveryStatus !== 'sending' &&
+            !markedSeenIdsRef.current.has(m.id)
+        )
+        .map((m) => m.id);
+      if (unseenIds.length === 0) return;
+      for (const id of unseenIds) markedSeenIdsRef.current.add(id);
+      onMarkSeen(unseenIds);
+    };
+    markVisible();
+    document.addEventListener('visibilitychange', markVisible);
+    return () => document.removeEventListener('visibilitychange', markVisible);
+  }, [messages, user.uid, onMarkSeen]);
+
+  // Close chat overlays on Escape before global vault panic lock runs
+  useEffect(() => {
+    if (!previewMedia && !pendingDelete) return;
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      if (pendingDelete) setPendingDelete(null);
+      else if (previewMedia) setPreviewMedia(null);
+    };
+    window.addEventListener('keydown', handleEsc, true);
+    return () => window.removeEventListener('keydown', handleEsc, true);
+  }, [previewMedia, pendingDelete]);
+
+  // Clear typing status only on true unmount
   useEffect(() => {
     return () => {
       if (typingTimerRef.current !== null) {
         window.clearTimeout(typingTimerRef.current);
       }
       if (isTypingRef.current) {
-        onTypingChange(false);
+        onTypingChangeRef.current(false);
       }
     };
-  }, [onTypingChange]);
+  }, []);
 
   const stopTypingImmediately = () => {
     if (typingTimerRef.current !== null) {
@@ -408,7 +451,11 @@ export function ChatTab({
                   </div>
 
                   {/* Timestamp + Delivery Status */}
-                  <div className="mt-1 flex flex-col items-end gap-0.5 px-1">
+                  <div
+                    className={`mt-1 flex flex-col gap-0.5 px-1 ${
+                      isMe ? 'items-end' : 'items-start'
+                    }`}
+                  >
                     {isMe && isFailedMsg ? (
                       <>
                         <button
@@ -531,7 +578,10 @@ export function ChatTab({
           <button
             type="button"
             disabled={isUploadingMedia}
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => {
+              onSuspendAutoLock?.();
+              fileInputRef.current?.click();
+            }}
             aria-label="Attach photo or video"
             data-testid="chat-attach-button"
             className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1E1926] text-[#D8C7D1] transition-colors hover:bg-[#282133] hover:text-[#FFF1F2] disabled:opacity-50"

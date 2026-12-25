@@ -9,6 +9,7 @@ import {
 } from '../utils/coupleLogic';
 import type { CoupleRoom } from '../services/vaultService';
 import type { ChatMessage } from '../utils/chatLogic';
+import { getLocalDateKey } from '../utils/momentsLogic';
 
 interface HomeDashboardProps {
   room: CoupleRoom;
@@ -56,6 +57,11 @@ export function HomeDashboard({
   const [dayNote, setDayNote] = useState('');
   const [dayRecurring, setDayRecurring] = useState(false);
 
+  const [savingAnniv, setSavingAnniv] = useState(false);
+  const [savingNote, setSavingNote] = useState(false);
+  const [savingDay, setSavingDay] = useState(false);
+  const [formError, setFormError] = useState('');
+
   const daysTogether = calculateDaysTogether(room.anniversaryDate);
   const latestMessage = messages[messages.length - 1];
 
@@ -67,9 +73,10 @@ export function HomeDashboard({
   });
 
   const openAddDay = () => {
+    setFormError('');
     setEditingDayId(null);
     setDayTitle('');
-    setDayDate(new Date().toISOString().slice(0, 10));
+    setDayDate(getLocalDateKey());
     setDayCategory('Trip');
     setDayNote('');
     setDayRecurring(false);
@@ -77,6 +84,7 @@ export function HomeDashboard({
   };
 
   const openEditDay = (day: SpecialDay) => {
+    setFormError('');
     setEditingDayId(day.id);
     setDayTitle(day.title);
     setDayDate(day.date);
@@ -88,31 +96,60 @@ export function HomeDashboard({
 
   const handleSaveAnniv = async (e: FormEvent) => {
     e.preventDefault();
-    if (!annivDraft) return;
-    await onUpdateAnniversary(annivDraft);
-    setEditingAnniv(false);
+    if (!annivDraft || savingAnniv) return;
+    setFormError('');
+    setSavingAnniv(true);
+    try {
+      await onUpdateAnniversary(annivDraft);
+      setEditingAnniv(false);
+    } catch (err) {
+      setFormError((err as Error)?.message || 'Could not update anniversary date.');
+    } finally {
+      setSavingAnniv(false);
+    }
   };
 
   const handleSaveNote = async (e: FormEvent) => {
     e.preventDefault();
-    if (!noteDraft.trim()) return;
-    await onUpdatePinnedNote(noteDraft.trim());
-    setEditingNote(false);
+    const trimmed = noteDraft.trim();
+    if (!trimmed) {
+      setFormError('Write a short love note before pinning.');
+      return;
+    }
+    if (savingNote) return;
+    setFormError('');
+    setSavingNote(true);
+    try {
+      await onUpdatePinnedNote(trimmed);
+      setEditingNote(false);
+    } catch (err) {
+      setFormError((err as Error)?.message || 'Could not save pinned note.');
+    } finally {
+      setSavingNote(false);
+    }
   };
 
   const handleSaveDay = async (e: FormEvent) => {
     e.preventDefault();
-    if (!dayTitle.trim() || !dayDate) return;
-    await onSaveSpecialDay({
-      id: editingDayId || `sd-${Date.now()}`,
-      title: dayTitle.trim(),
-      date: dayDate,
-      category: dayCategory,
-      note: dayNote.trim(),
-      recurringAnnual: dayRecurring,
-      createdBy: displayName,
-    });
-    setDayModalOpen(false);
+    if (!dayTitle.trim() || !dayDate || savingDay) return;
+    setFormError('');
+    setSavingDay(true);
+    try {
+      await onSaveSpecialDay({
+        id: editingDayId || `sd-${Date.now()}`,
+        title: dayTitle.trim(),
+        date: dayDate,
+        category: dayCategory,
+        note: dayNote.trim(),
+        recurringAnnual: dayRecurring,
+        createdBy: displayName,
+      });
+      setDayModalOpen(false);
+    } catch (err) {
+      setFormError((err as Error)?.message || 'Could not save special day.');
+    } finally {
+      setSavingDay(false);
+    }
   };
 
   return (
@@ -139,6 +176,7 @@ export function HomeDashboard({
           <button
             type="button"
             onClick={() => {
+              setFormError('');
               setAnnivDraft(room.anniversaryDate);
               setEditingAnniv(true);
             }}
@@ -191,6 +229,7 @@ export function HomeDashboard({
             <button
               type="button"
               onClick={() => {
+                setFormError('');
                 setNoteDraft(room.pinnedNote?.text || '');
                 setEditingNote(true);
               }}
@@ -205,23 +244,35 @@ export function HomeDashboard({
           <form onSubmit={(e) => void handleSaveNote(e)} className="mt-2.5 space-y-2.5">
             <textarea
               rows={3}
+              maxLength={280}
               value={noteDraft}
+              disabled={savingNote}
               onChange={(e) => setNoteDraft(e.target.value)}
               placeholder="Write a sweet note to pin for your partner..."
               aria-label="Pinned love note text"
-              className="w-full resize-none rounded-xl border border-[#544249] bg-[#141118]/70 px-3.5 py-2.5 text-sm leading-relaxed text-[#FFF1F2] placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none"
+              className="w-full resize-none rounded-xl border border-[#544249] bg-[#141118]/70 px-3.5 py-2.5 text-sm leading-relaxed text-[#FFF1F2] placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none disabled:opacity-60"
             />
+            {formError && (
+              <p className="text-xs font-medium text-[#F87171]" role="alert">
+                {formError}
+              </p>
+            )}
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="min-h-[42px] flex-1 cursor-pointer rounded-full bg-[#F472B6] text-xs font-semibold text-[#3D0026] hover:bg-[#F7B3D1]"
+                disabled={savingNote}
+                className="min-h-[42px] flex-1 cursor-pointer rounded-full bg-[#F472B6] text-xs font-semibold text-[#3D0026] hover:bg-[#F7B3D1] disabled:opacity-60"
               >
-                Pin Note
+                {savingNote ? 'Saving...' : 'Pin Note'}
               </button>
               <button
                 type="button"
-                onClick={() => setEditingNote(false)}
-                className="min-h-[42px] cursor-pointer rounded-full border border-[#544249] px-4 text-xs font-medium text-[#D8C7D1]"
+                disabled={savingNote}
+                onClick={() => {
+                  setFormError('');
+                  setEditingNote(false);
+                }}
+                className="min-h-[42px] cursor-pointer rounded-full border border-[#544249] px-4 text-xs font-medium text-[#D8C7D1] disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -384,15 +435,22 @@ export function HomeDashboard({
             <input
               type="date"
               value={annivDraft}
+              disabled={savingAnniv}
               onChange={(e) => setAnnivDraft(e.target.value)}
               aria-label="Choose anniversary date"
-              className="min-h-[48px] w-full rounded-xl border border-[#544249] bg-[#141118] px-4 font-mono text-sm text-[#FFF1F2] focus:border-[#F472B6] focus:outline-none"
+              className="min-h-[48px] w-full rounded-xl border border-[#544249] bg-[#141118] px-4 font-mono text-sm text-[#FFF1F2] focus:border-[#F472B6] focus:outline-none [color-scheme:dark] disabled:opacity-60"
             />
+            {formError && (
+              <p className="text-xs font-medium text-[#F87171]" role="alert">
+                {formError}
+              </p>
+            )}
             <button
               type="submit"
-              className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#F472B6] text-sm font-semibold text-[#3D0026]"
+              disabled={savingAnniv}
+              className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#F472B6] text-sm font-semibold text-[#3D0026] disabled:opacity-60"
             >
-              Save Date
+              {savingAnniv ? 'Saving...' : 'Save Date'}
             </button>
           </form>
         </div>
@@ -492,11 +550,22 @@ export function HomeDashboard({
               />
             </label>
 
+            {formError && (
+              <p className="text-xs font-medium text-[#F87171]" role="alert">
+                {formError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#F472B6] text-sm font-semibold text-[#3D0026]"
+              disabled={savingDay}
+              className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#F472B6] text-sm font-semibold text-[#3D0026] disabled:opacity-60"
             >
-              {editingDayId ? 'Save Changes' : 'Add Special Day'}
+              {savingDay
+                ? 'Saving...'
+                : editingDayId
+                  ? 'Save Changes'
+                  : 'Add Special Day'}
             </button>
           </form>
         </div>

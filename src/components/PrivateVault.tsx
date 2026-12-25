@@ -45,6 +45,8 @@ interface PrivateVaultProps {
     payload: Omit<ChatMessage, 'id' | 'senderUid' | 'senderName' | 'createdAt'>
   ) => Promise<void>;
   onDeleteMessage: (id: string) => Promise<void>;
+  onMarkSeen: (messageIds: string[]) => void;
+  onSuspendAutoLock: () => void;
   onTypingChange: (typing: boolean) => void;
   onClearNotes: () => void;
   onUpdateAnniversary: (isoDate: string) => Promise<void>;
@@ -56,7 +58,7 @@ interface PrivateVaultProps {
   onAddMoment: (item: Omit<MomentCheckIn, 'id'>) => Promise<MomentCheckIn>;
   onToggleMomentLike: (moment: MomentCheckIn) => Promise<void>;
   onDeleteMoment: (id: string) => Promise<void>;
-  onChangePin: (newPin: string) => void;
+  onChangePin: (newPin: string) => Promise<void>;
   onToggleAutoLock: (enabled: boolean) => void;
   onSignOut: () => void;
   onLock: () => void;
@@ -83,6 +85,8 @@ export function PrivateVault({
   onDismissError,
   onSendMessage,
   onDeleteMessage,
+  onMarkSeen,
+  onSuspendAutoLock,
   onTypingChange,
   onClearNotes,
   onUpdateAnniversary,
@@ -120,6 +124,10 @@ export function PrivateVault({
 
   const partnerName = user.partnerName || room.partnerName || 'Partner';
   const presence = formatPresenceStatus(partnerPresence, user.mode);
+  const unreadChatCount =
+    activeTab === 'chat'
+      ? 0
+      : messages.filter((m) => m.senderUid !== user.uid && !m.seen).length;
   const headerTitles: Record<VaultTab, string> = {
     home: `${user.displayName} & ${partnerName}`,
     memories: 'Photos',
@@ -289,6 +297,8 @@ export function PrivateVault({
               partnerTyping={presence.isTyping}
               onSendMessage={onSendMessage}
               onDeleteMessage={onDeleteMessage}
+              onMarkSeen={onMarkSeen}
+              onSuspendAutoLock={onSuspendAutoLock}
               onTypingChange={onTypingChange}
               showStickers={showStickers}
               onToggleStickers={setShowStickers}
@@ -318,7 +328,17 @@ export function PrivateVault({
                 active ? 'text-[#F472B6]' : 'text-[#D8C7D1]/65 hover:text-[#FFF1F2]'
               }`}
             >
-              <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.75} />
+              <span className="relative">
+                <Icon className="h-5 w-5" strokeWidth={active ? 2.25 : 1.75} />
+                {item.id === 'chat' && unreadChatCount > 0 && (
+                  <span
+                    data-testid="chat-unread-badge"
+                    className="absolute -right-2 -top-1 flex min-w-[16px] items-center justify-center rounded-full bg-[#F472B6] px-1 font-mono text-[9px] font-bold leading-[16px] text-[#3D0026] tabular-nums"
+                  >
+                    {unreadChatCount > 9 ? '9+' : unreadChatCount}
+                  </span>
+                )}
+              </span>
               <span className="text-[11px] font-medium tracking-tight">{item.label}</span>
             </button>
           );
@@ -345,6 +365,7 @@ export function PrivateVault({
           user={user}
           initialCategory={uploadInitialCategory}
           onAddMedia={onAddMedia}
+          onSuspendAutoLock={onSuspendAutoLock}
           onClose={() => setUploadModalOpen(false)}
         />
       )}
@@ -371,6 +392,7 @@ export function PrivateVault({
           user={user}
           initialMode={captureInitialMode}
           onAddMoment={onAddMoment}
+          onSuspendAutoLock={onSuspendAutoLock}
           onClose={() => setCaptureSheetOpen(false)}
         />
       )}

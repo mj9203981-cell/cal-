@@ -20,7 +20,7 @@ interface VaultSettingsPanelProps {
   secretPin: string;
   autoLockEnabled: boolean;
   messageCount: number;
-  onChangePin: (newPin: string) => void;
+  onChangePin: (newPin: string) => Promise<void>;
   onToggleAutoLock: (enabled: boolean) => void;
   onClearNotes: () => void;
   onSignOut: () => void;
@@ -49,6 +49,7 @@ export function VaultSettingsPanel({
   const [confirmPin, setConfirmPin] = useState('');
   const [pinError, setPinError] = useState('');
   const [pinSaved, setPinSaved] = useState(false);
+  const [savingPin, setSavingPin] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -66,7 +67,7 @@ export function VaultSettingsPanel({
     }
   };
 
-  const handleSavePin = (e: FormEvent) => {
+  const handleSavePin = async (e: FormEvent) => {
     e.preventDefault();
     setPinError('');
     setPinSaved(false);
@@ -80,11 +81,18 @@ export function VaultSettingsPanel({
       return;
     }
 
-    onChangePin(newPin);
-    setNewPin('');
-    setConfirmPin('');
-    setIsEditingPin(false);
-    setPinSaved(true);
+    setSavingPin(true);
+    try {
+      await onChangePin(newPin);
+      setNewPin('');
+      setConfirmPin('');
+      setIsEditingPin(false);
+      setPinSaved(true);
+    } catch (err) {
+      setPinError((err as Error)?.message || 'Could not update calculator PIN.');
+    } finally {
+      setSavingPin(false);
+    }
   };
 
   return (
@@ -205,18 +213,19 @@ export function VaultSettingsPanel({
             )}
 
             {isEditingPin && (
-              <form onSubmit={handleSavePin} className="mt-3.5 space-y-2.5 border-t border-[#3D2C33] pt-3.5">
+              <form onSubmit={(e) => void handleSavePin(e)} className="mt-3.5 space-y-2.5 border-t border-[#3D2C33] pt-3.5">
                 <input
                   id="new-pin-input"
                   type="password"
                   inputMode="numeric"
                   maxLength={4}
                   autoComplete="off"
+                  disabled={savingPin}
                   value={newPin}
                   onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
                   placeholder="New 4-digit PIN"
                   aria-label="New 4-digit PIN"
-                  className="min-h-[44px] w-full rounded-xl border border-[#544249] bg-[#141118] px-3.5 font-mono text-sm tracking-[0.2em] text-[#FFF1F2] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#544249] bg-[#141118] px-3.5 font-mono text-sm tracking-[0.2em] text-[#FFF1F2] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none disabled:opacity-60"
                 />
                 <input
                   id="confirm-pin-input"
@@ -224,11 +233,12 @@ export function VaultSettingsPanel({
                   inputMode="numeric"
                   maxLength={4}
                   autoComplete="off"
+                  disabled={savingPin}
                   value={confirmPin}
                   onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
                   placeholder="Confirm 4-digit PIN"
                   aria-label="Confirm 4-digit PIN"
-                  className="min-h-[44px] w-full rounded-xl border border-[#544249] bg-[#141118] px-3.5 font-mono text-sm tracking-[0.2em] text-[#FFF1F2] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none"
+                  className="min-h-[44px] w-full rounded-xl border border-[#544249] bg-[#141118] px-3.5 font-mono text-sm tracking-[0.2em] text-[#FFF1F2] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#D8C7D1]/50 focus:border-[#F472B6] focus:outline-none disabled:opacity-60"
                 />
 
                 {pinError && (
@@ -240,9 +250,10 @@ export function VaultSettingsPanel({
                 <div className="flex items-center gap-2 pt-0.5">
                   <button
                     type="submit"
-                    className="min-h-[42px] flex-1 cursor-pointer rounded-full bg-[#F472B6] px-4 text-xs font-semibold text-[#3D0026]"
+                    disabled={savingPin}
+                    className="min-h-[42px] flex-1 cursor-pointer rounded-full bg-[#F472B6] px-4 text-xs font-semibold text-[#3D0026] disabled:opacity-60"
                   >
-                    Save PIN
+                    {savingPin ? 'Saving...' : 'Save PIN'}
                   </button>
                   <button
                     type="button"
